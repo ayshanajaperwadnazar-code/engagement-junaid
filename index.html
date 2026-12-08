@@ -44,8 +44,8 @@ body {
 /* OPENING SCREEN */
 .opening-screen {
     position: relative;
-    min-height: 100svh;
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -621,7 +621,7 @@ body {
 
 <!-- Optional music file: engagement-music.mp3 -->
 <audio id="engagementAudio" loop preload="none">
-    <source src="music.mp4" type="audio/mpeg">
+    <source src="music.mp4">
 </audio>
 
 
@@ -644,6 +644,12 @@ openButton.addEventListener("click", async () => {
 
     envelope.classList.add("open");
 
+    window.setTimeout(() => {
+        openingScreen.style.display = "none";
+        invitation.classList.add("visible");
+        window.scrollTo(0, 0);
+    }, 850);
+
     // Attempt music playback after the visitor's tap.
     // If no music file is present, the invitation still opens normally.
     try {
@@ -654,11 +660,7 @@ openButton.addEventListener("click", async () => {
     }
 
     // Give the envelope flap time to open before showing the invitation.
-    window.setTimeout(() => {
-        openingScreen.style.display = "none";
-        invitation.classList.add("visible");
-        window.scrollTo(0, 0);
-    }, 850);
+
 });
 
 
